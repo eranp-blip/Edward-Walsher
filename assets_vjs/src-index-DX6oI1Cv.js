@@ -55,7 +55,7 @@ function buildApp(shadow){
         h('form',{class:'form'},[input('name','Your name'),input('email','Email address','email'),h('button',{type:'submit',text:'Sign Up'})]),
         h('div',{class:'notice',style:'display:none',text:'Thanks. Your signup was saved on this browser.'})
       ]),
-     h('footer',{class:'footer'},[
+      h('footer',{class:'footer'},[
   h('p',{text:'Information guide for adults 18+. Please check local rules and official venue information before travelling.'}),
   h('p',{},[
     document.createTextNode('This site is operated by '),
@@ -80,6 +80,8 @@ function buildApp(shadow){
     document.createTextNode('Spain')
   ])
 ])
+    ])
+  ]);
   const form=app.querySelector('form');
   form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));const leads=JSON.parse(localStorage.getItem('newsletter_leads')||'[]');leads.push({...data,createdAt:new Date().toISOString(),page:location.href});localStorage.setItem('newsletter_leads',JSON.stringify(leads));form.reset();app.querySelector('.notice').style.display='block'});
   shadow.appendChild(app);
