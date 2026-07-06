@@ -55,26 +55,31 @@ function buildApp(shadow){
         h('form',{class:'form'},[input('name','Your name'),input('email','Email address','email'),h('button',{type:'submit',text:'Sign Up'})]),
         h('div',{class:'notice',style:'display:none',text:'Thanks. Your signup was saved on this browser.'})
       ]),
-     h('footer', {
-  class: 'footer',
-  html: `
-    <p>Information guide for adults 18+. Please check local rules and official venue information before travelling.</p>
-    <p>This site is operated by <strong>One Step Marketing Ltd</strong>.</p>
-    <p>
-      <a href="https://onestepmarketing.co.uk/" target="_blank" rel="noopener noreferrer">
-        Privacy Policy
-      </a>
-    </p>
-    <p>
-      Aurelio Vazquez<br>
-      Paseo de la Castellana, 174, 3ºD<br>
-      28046 MADRID<br>
-      Spain
-    </p>
-  `
-})
-    ])
-  ]);
+     h('footer',{class:'footer'},[
+  h('p',{text:'Information guide for adults 18+. Please check local rules and official venue information before travelling.'}),
+  h('p',{},[
+    document.createTextNode('This site is operated by '),
+    h('strong',{text:'One Step Marketing Ltd'}),
+    document.createTextNode('.')
+  ]),
+  h('p',{},[
+    h('a',{
+      href:'https://onestepmarketing.co.uk/',
+      target:'_blank',
+      rel:'noopener noreferrer',
+      text:'Privacy Policy'
+    })
+  ]),
+  h('p',{},[
+    document.createTextNode('Aurelio Vazquez'),
+    h('br',{}),
+    document.createTextNode('Paseo de la Castellana, 174, 3ºD'),
+    h('br',{}),
+    document.createTextNode('28046 MADRID'),
+    h('br',{}),
+    document.createTextNode('Spain')
+  ])
+])
   const form=app.querySelector('form');
   form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));const leads=JSON.parse(localStorage.getItem('newsletter_leads')||'[]');leads.push({...data,createdAt:new Date().toISOString(),page:location.href});localStorage.setItem('newsletter_leads',JSON.stringify(leads));form.reset();app.querySelector('.notice').style.display='block'});
   shadow.appendChild(app);
