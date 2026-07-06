@@ -55,7 +55,24 @@ function buildApp(shadow){
         h('form',{class:'form'},[input('name','Your name'),input('email','Email address','email'),h('button',{type:'submit',text:'Sign Up'})]),
         h('div',{class:'notice',style:'display:none',text:'Thanks. Your signup was saved on this browser.'})
       ]),
-      h('footer',{class:'footer',text:'Information guide for adults 18+. Please check local rules and official venue information before travelling.'})
+     h('footer', {
+  class: 'footer',
+  html: `
+    <p>Information guide for adults 18+. Please check local rules and official venue information before travelling.</p>
+    <p>This site is operated by <strong>One Step Marketing Ltd</strong>.</p>
+    <p>
+      <a href="https://onestepmarketing.co.uk/" target="_blank" rel="noopener noreferrer">
+        Privacy Policy
+      </a>
+    </p>
+    <p>
+      Aurelio Vazquez<br>
+      Paseo de la Castellana, 174, 3ºD<br>
+      28046 MADRID<br>
+      Spain
+    </p>
+  `
+})
     ])
   ]);
   const form=app.querySelector('form');
